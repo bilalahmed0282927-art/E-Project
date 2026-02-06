@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Experience | Fun Zone</title>
+
+<link rel="stylesheet" href="exp.css">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+</head>
+<body>
+
+<!-- ===== NAVBAR ===== -->
+<header>
+  <div class="logo">
+    <img src="/images/logo.png" alt="">
+  </div>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="exp.html">Experience</a>
+    <a href="leisure.html">Leisure & Dining</a>
+    <a href="parkcharacter.html">Park Characters</a>
+    <a href="whatsup.html">What's Up</a>
+    <a href="parkinfo.html">Park Info</a>
+    <a href="Business.html">Business</a>
+  </nav>
+</header>
+
+<!-- ===== HERO ===== -->
+<section class="page-hero">
+
+</section>
+
+<!-- ===== ZONES ===== -->
+<section class="magic">
+  <h2>World Adventure Zones</h2>
+
+      <div class="container">
+         <div class="card__container">
+            <article class="card__article">
+               <img src="/images/swiminig.jpg" alt="image" class="card__img">
+
+               <div class="card__data">
+                  <h2 class="card__title">Zebra</h2>
+                 
+               </div>
+            </article>
+
+            <article class="card__article">
+               <img src="/images/car.jpg" alt="image" class="card__img">
+
+               <div class="card__data">
+                  <h2 class="card__title">Tiger</h2>
+                 
+               </div>
+            </article>
+
+            <article class="card__article">
+               <img src="/images/roller coster.jpg" alt="image" class="card__img">
+
+               <div class="card__data">
+                  <h2 class="card__title">Panda</h2>
+               </div>
+            </article>
+                        <article class="card__article">
+               <img src="/images/kids play room.jpg" alt="image" class="card__img">
+
+               <div class="card__data">
+                  <h2 class="card__title">Monkey</h2>
+               </div>
+            </article>
+
+
+         </div>
+      </div>
+</section>
+
+<!-- ===== UPLOAD EXPERIENCE ===== -->
+<form class="upload-box" id="experienceForm" novalidate>
+
+  <div class="form-group">
+    <input type="text" id="name" placeholder="Your Name">
+    <small class="error"></small>
+  </div>
+
+  <div class="form-group">
+    <input type="email" id="email" placeholder="Email">
+    <small class="error"></small>
+  </div>
+
+  <div class="form-group">
+    <select id="zone">
+      <option value="">Select Zone</option>
+      <option>Swimming</option>
+      <option>Garden</option>
+      <option>Family Area</option>
+      <option>Kids Playroom</option>
+    </select>
+    <small class="error"></small>
+  </div>
+
+  <div class="form-group">
+    <textarea id="message" placeholder="Write your experience..."></textarea>
+    <small class="error"></small>
+  </div>
+
+  <div class="form-group">
+    <input type="file" id="file" accept="image/*,video/*">
+    <small class="error"></small>
+  </div>
+
+  <button type="submit">Submit Experience</button>
+</form>
+<script>
+const form = document.getElementById("experienceForm");
+
+const nameInput = document.getElementById("name");
+const emailInput = document.getElementById("email");
+const zoneInput = document.getElementById("zone");
+const messageInput = document.getElementById("message");
+const fileInput = document.getElementById("file");
+
+function showError(input, msg) {
+  const group = input.parentElement;
+  group.className = "form-group error";
+  group.querySelector("small").innerText = msg;
+}
+
+function showSuccess(input) {
+  const group = input.parentElement;
+  group.className = "form-group success";
+  group.querySelector("small").innerText = "";
+}
+
+function checkName() {
+  if (nameInput.value.trim().length < 3) {
+    showError(nameInput, "Name must be at least 3 characters");
+    return false;
+  }
+  showSuccess(nameInput);
+  return true;
+}
+
+function checkEmail() {
+  const regex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  if (!regex.test(emailInput.value.trim())) {
+    showError(emailInput, "Enter a valid email");
+    return false;
+  }
+  showSuccess(emailInput);
+  return true;
+}
+
+function checkZone() {
+  if (zoneInput.value === "") {
+    showError(zoneInput, "Please select a zone");
+    return false;
+  }
+  showSuccess(zoneInput);
+  return true;
+}
+
+function checkMessage() {
+  if (messageInput.value.trim().length < 10) {
+    showError(messageInput, "Message must be at least 10 characters");
+    return false;
+  }
+  showSuccess(messageInput);
+  return true;
+}
+
+/* REAL-TIME EVENTS */
+nameInput.addEventListener("input", checkName);
+emailInput.addEventListener("input", checkEmail);
+zoneInput.addEventListener("change", checkZone);
+messageInput.addEventListener("input", checkMessage);
+
+/* SUBMIT */
+form.addEventListener("submit", e => {
+  e.preventDefault();
+
+  const valid =
+    checkName() &
+    checkEmail() &
+    checkZone() &
+    checkMessage();
+
+  if (!valid) {
+    form.querySelector("button").classList.add("shake");
+    setTimeout(() => {
+      form.querySelector("button").classList.remove("shake");
+    }, 400);
+  } else {
+    alert("🎉 Experience submitted successfully!");
+    form.reset();
+    document.querySelectorAll(".form-group").forEach(g => g.className = "form-group");
+  }
+});
+</script>
+
+<footer>
+  © 2026 FUN ZONE Theme Park
+</footer>
+
+</body>
+</html>
