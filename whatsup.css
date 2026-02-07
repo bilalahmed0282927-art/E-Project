@@ -223,9 +223,41 @@ nav .active{
   color:#ffb703;
 }
 
-/* ===== FOOTER ===== */
-footer{
-  padding:20px;
-  background:#000000;
+/* FOOTER */
+.footer{
+  background:#0b0015;
+  padding:50px 60px 20px;
+}
+
+.footer-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:30px;
+  margin-bottom:30px;
+}
+
+.footer h3,
+.footer h4{
+  color:#ffb703;
+  margin-bottom:15px;
+}
+
+.footer a{
+  display:block;
+  color:#ccc;
+  text-decoration:none;
+  margin-bottom:8px;
+}
+
+.footer a:hover{
+  color:white;
+}
+
+.footer p{
+  color:#ccc;
+  font-size:14px;
+}
+
+copyright{
   text-align:center;
 }
